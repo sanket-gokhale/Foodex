@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 import { UploadCloud } from 'lucide-react';
 
 const CATEGORIES = [

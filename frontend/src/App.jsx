@@ -1,28 +1,34 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-// Auth Pages
-import Login from "./pages/auth/Login";
-import Signup from "./pages/auth/Signup";
-import ForgetPassword from "./pages/auth/ForgetPassword";
+// Lazy load components
+const Login = lazy(() => import("./pages/auth/Login"));
+const Signup = lazy(() => import("./pages/auth/Signup"));
+const ForgetPassword = lazy(() => import("./pages/auth/ForgetPassword"));
+const AppRoutes = lazy(() => import("./routes/AppRoutes"));
 
-// Main Dashboard (Handles Dynamic Route Groups based on role)
-import AppRoutes from "./routes/AppRoutes";
+const LoadingFallback = () => (
+  <div className="flex items-center justify-center min-h-screen">
+    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black"></div>
+  </div>
+);
 
 const App = () => {
   return (
     <>
-    <Routes>
-        {/* Authentication Options */}
-        <Route path="/" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/forgot-password" element={<ForgetPassword />} />
+      <Suspense fallback={<LoadingFallback />}>
+        <Routes>
+            {/* Authentication Options */}
+            <Route path="/" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/forgot-password" element={<ForgetPassword />} />
 
-        {/* Dynamic Route Handled Inside AppRoutes */}
-        <Route path="/home/*" element={<AppRoutes />} />
-    </Routes>
+            {/* Dynamic Route Handled Inside AppRoutes */}
+            <Route path="/home/*" element={<AppRoutes />} />
+        </Routes>
+      </Suspense>
     <ToastContainer 
         position="bottom-right" 
         autoClose={3000} 

@@ -1,9 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import { Truck, MapPin, CheckCircle, Package, RefreshCw, LayoutDashboard, History as HistoryIcon, Navigation2 } from 'lucide-react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { Truck, MapPin, CheckCircle, Package, RefreshCw, LayoutDashboard, History as HistoryIcon, Navigation2, Loader2 } from 'lucide-react';
 import { serverUrl } from '../../utils/config';
-import AssignedOrders from './AssignedOrders';
-import History from './History';
-import DeliveryCard from '../../components/delivery/DeliveryCard';
+
+// Lazy load sub-components
+const AssignedOrders = lazy(() => import('./AssignedOrders'));
+const History = lazy(() => import('./History'));
+const DeliveryCard = lazy(() => import('../../components/delivery/DeliveryCard'));
+
+const ComponentsLoading = () => (
+  <div className="flex justify-center items-center h-64 w-full">
+    <Loader2 className="animate-spin text-blue-600" size={32}/>
+  </div>
+);
 
 const DeliveryDashboard = () => {
   const [availableOrders, setAvailableOrders] = useState([]);
@@ -118,47 +126,49 @@ const DeliveryDashboard = () => {
 
         {/* Main Content Area */}
         <main className="transition-all duration-500">
-          {activeTab === 'available' ? (
-            <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-2xl bg-blue-600 shadow-lg shadow-blue-100">
-                    <Package size={22} className="text-white" />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-black text-gray-800">Nearby Pickups</h2>
-                    <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">{availableOrders.length} ORDERS LOOKING FOR PARTNER</p>
+          <Suspense fallback={<ComponentsLoading />}>
+            {activeTab === 'available' ? (
+              <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-2xl bg-blue-600 shadow-lg shadow-blue-100">
+                      <Package size={22} className="text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-black text-gray-800">Nearby Pickups</h2>
+                      <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">{availableOrders.length} ORDERS LOOKING FOR PARTNER</p>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {availableOrders.length > 0 ? (
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                  {availableOrders.map(order => (
-                    <DeliveryCard key={order._id} order={order} onUpdate={onStatusUpdate} />
-                  ))}
-                </div>
-              ) : (
-                <div className="flex flex-col items-center justify-center p-24 bg-white rounded-[2.5rem] border border-dashed border-gray-100 shadow-sm text-center">
-                  <div className="w-24 h-24 rounded-full bg-blue-50 flex items-center justify-center mb-6 group hover:scale-110 transition-transform">
-                    <Package size={42} className="text-blue-200 group-hover:text-blue-400 transition-colors" />
+                {availableOrders.length > 0 ? (
+                  <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                    {availableOrders.map(order => (
+                      <DeliveryCard key={order._id} order={order} onUpdate={onStatusUpdate} />
+                    ))}
                   </div>
-                  <h3 className="text-2xl font-black text-gray-800 mb-2">Ghost Town...</h3>
-                  <p className="text-gray-400 font-medium max-w-sm">
-                    No orders are ready for pickup at the moment. Take a break or check back in a few minutes!
-                  </p>
-                </div>
-              )}
-            </div>
-          ) : activeTab === 'assigned' ? (
-            <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <AssignedOrders orders={assignedOrders} onStatusUpdate={onStatusUpdate} loading={loading} />
-            </div>
-          ) : (
-            <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <History orders={myTasks} loading={loading} />
-            </div>
-          )}
+                ) : (
+                  <div className="flex flex-col items-center justify-center p-24 bg-white rounded-[2.5rem] border border-dashed border-gray-100 shadow-sm text-center">
+                    <div className="w-24 h-24 rounded-full bg-blue-50 flex items-center justify-center mb-6 group hover:scale-110 transition-transform">
+                      <Package size={42} className="text-blue-200 group-hover:text-blue-400 transition-colors" />
+                    </div>
+                    <h3 className="text-2xl font-black text-gray-800 mb-2">Ghost Town...</h3>
+                    <p className="text-gray-400 font-medium max-w-sm">
+                      No orders are ready for pickup at the moment. Take a break or check back in a few minutes!
+                    </p>
+                  </div>
+                )}
+              </div>
+            ) : activeTab === 'assigned' ? (
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <AssignedOrders orders={assignedOrders} onStatusUpdate={onStatusUpdate} loading={loading} />
+              </div>
+            ) : (
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <History orders={myTasks} loading={loading} />
+              </div>
+            )}
+          </Suspense>
         </main>
       </div>
     </div>

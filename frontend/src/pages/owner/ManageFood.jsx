@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 import { Edit2, Trash2, Loader2, Plus, AlertTriangle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 

@@ -3,13 +3,13 @@ import SearchBar from '../../components/user/SearchBar';
 import Category from '../../components/user/Category';
 import { ShoppingCart, Store, MapPin, Pizza } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 import { useDispatch, useSelector } from 'react-redux';
 import { addToCart } from '../../store/cartSlice';
 import headerImg from '../../assets/images/foodexheader.png';
 import { toast } from 'react-toastify';
 
-const UserDashbord = () => {
+const UserDashboard = () => {
     const [viewMode, setViewMode] = useState('food'); // 'food' or 'shops'
     const [searchQuery, setSearchQuery] = useState('');
     const [activeCategory, setActiveCategory] = useState('All');
@@ -232,4 +232,4 @@ const UserDashbord = () => {
     );
 };
 
-export default UserDashbord;
+export default UserDashboard;

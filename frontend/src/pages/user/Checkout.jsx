@@ -3,7 +3,7 @@ import { ArrowLeft, MapPin, CreditCard, CheckCircle, Package, MonitorSmartphone,
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { clearCart } from '../../store/cartSlice';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
 import StripePaymentForm from '../../components/user/StripePaymentForm';

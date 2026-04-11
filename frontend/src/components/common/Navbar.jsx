@@ -3,7 +3,7 @@ import { MapPin, User, LogOut, ChevronDown, ChevronRight, Navigation } from 'luc
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { logoutUser } from '../../store/userSlice';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 
 const Navbar = () => {
   const { userdata } = useSelector(state => state.user);

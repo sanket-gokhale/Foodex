@@ -1,13 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { LayoutDashboard, Store, Edit, PlusSquare, UtensilsCrossed, FileText, MapPin, Loader2 } from 'lucide-react';
 import { serverUrl } from '../../utils/config';
 
-// Individual components
-import Addshop from '../../components/owner/Addshop';
-import EditShop from '../../components/owner/EditShop';
-import AddFood from './AddFood';
-import ManageFood from './ManageFood';
-import Orders from './Orders';
+// Individual components (Lazy loaded)
+const AddShop = lazy(() => import('../../components/owner/AddShop'));
+const EditShop = lazy(() => import('../../components/owner/EditShop'));
+const AddFood = lazy(() => import('./AddFood'));
+const ManageFood = lazy(() => import('./ManageFood'));
+const Orders = lazy(() => import('./Orders'));
+
+const ComponentsLoading = () => (
+    <div className="flex justify-center items-center h-64 w-full">
+        <Loader2 className="animate-spin text-black" size={32}/>
+    </div>
+);
 
 const Dashboard = () => {
     const [activeTab, setActiveTab] = useState('Overview');
@@ -55,84 +61,90 @@ const Dashboard = () => {
         ];
 
     const renderContent = () => {
-        switch(activeTab) {
-            case 'Add Shop': return <div onClick={() => setTimeout(() => setActiveTab('Overview'), 1500)}><Addshop /></div>;
-            case 'Edit Shop': return <div onClick={() => setTimeout(() => setActiveTab('Overview'), 1500)}><EditShop /></div>;
-            case 'Add Food': return <AddFood />;
-            case 'Manage Food': return <ManageFood />;
-            case 'Orders': return <Orders />;
-            case 'Overview':
-            default:
-                if (loadingShop) {
-                    return <div className="flex justify-center items-center h-full py-24"><Loader2 className="animate-spin text-black" size={40}/></div>;
-                }
-                
-                // If they don't have a shop, show the create shop landing card!
-                if (!myShop || Object.keys(myShop).length === 0) {
-                    return (
-                       <div className="max-w-4xl mx-auto w-full font-sans bg-white border border-gray-100 rounded-2xl p-12 flex flex-col items-center justify-center text-center shadow-sm h-96 mt-6">
-                           <div className="bg-gray-50 p-5 rounded-full mb-5">
-                               <Store size={48} className="text-gray-400" />
-                           </div>
-                           <h3 className="text-3xl font-bold text-black mb-3">No Shop Configured</h3>
-                           <p className="text-gray-500 max-w-sm mb-8 text-lg">You must set up your restaurant's storefront before you can upload your menu or accept orders.</p>
-                           <button 
-                             onClick={() => setActiveTab('Add Shop')}
-                             className="bg-black text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-gray-800 transition shadow-md"
-                           >
-                             Create Your Shop
-                           </button>
-                       </div>
-                    );
-                }
-
-                // If they DO have a shop, show their current live storefront snippet!
-                return (
-                   <div className="max-w-5xl mx-auto w-full font-sans pb-10">
-                       <h1 className="text-3xl font-bold text-black mb-8 tracking-tight">Your Storefront</h1>
-                       
-                       <div className="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
-                           <div className="h-72 w-full bg-gray-100 relative">
-                               {myShop.image ? (
-                                   <img src={myShop.image} alt={myShop.name} className="w-full h-full object-cover" />
-                               ) : (
-                                   <div className="w-full h-full flex items-center justify-center text-gray-400 font-medium">No Cover Provided</div>
-                               )}
-                               <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold text-black shadow-sm flex items-center gap-2 uppercase tracking-wider">
-                                   <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div> Live
+        return (
+            <Suspense fallback={<ComponentsLoading />}>
+                {(() => {
+                    switch(activeTab) {
+                        case 'Add Shop': return <div onClick={() => setTimeout(() => setActiveTab('Overview'), 1500)}><AddShop /></div>;
+                        case 'Edit Shop': return <div onClick={() => setTimeout(() => setActiveTab('Overview'), 1500)}><EditShop /></div>;
+                        case 'Add Food': return <AddFood />;
+                        case 'Manage Food': return <ManageFood />;
+                        case 'Orders': return <Orders />;
+                        case 'Overview':
+                        default:
+                            if (loadingShop) {
+                                return <div className="flex justify-center items-center h-full py-24"><Loader2 className="animate-spin text-black" size={40}/></div>;
+                            }
+                            
+                            // If they don't have a shop, show the create shop landing card!
+                            if (!myShop || Object.keys(myShop).length === 0) {
+                                return (
+                                   <div className="max-w-4xl mx-auto w-full font-sans bg-white border border-gray-100 rounded-2xl p-12 flex flex-col items-center justify-center text-center shadow-sm h-96 mt-6">
+                                       <div className="bg-gray-50 p-5 rounded-full mb-5">
+                                           <Store size={48} className="text-gray-400" />
+                                       </div>
+                                       <h3 className="text-3xl font-bold text-black mb-3">No Shop Configured</h3>
+                                       <p className="text-gray-500 max-w-sm mb-8 text-lg">You must set up your restaurant's storefront before you can upload your menu or accept orders.</p>
+                                       <button 
+                                         onClick={() => setActiveTab('Add Shop')}
+                                         className="bg-black text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-gray-800 transition shadow-md"
+                                       >
+                                         Create Your Shop
+                                       </button>
+                                   </div>
+                                );
+                            }
+            
+                            // If they DO have a shop, show their current live storefront snippet!
+                            return (
+                               <div className="max-w-5xl mx-auto w-full font-sans pb-10">
+                                   <h1 className="text-3xl font-bold text-black mb-8 tracking-tight">Your Storefront</h1>
+                                   
+                                   <div className="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
+                                       <div className="h-72 w-full bg-gray-100 relative">
+                                           {myShop.image ? (
+                                               <img src={myShop.image} alt={myShop.name} className="w-full h-full object-cover" />
+                                           ) : (
+                                               <div className="w-full h-full flex items-center justify-center text-gray-400 font-medium">No Cover Provided</div>
+                                           )}
+                                           <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold text-black shadow-sm flex items-center gap-2 uppercase tracking-wider">
+                                               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div> Live
+                                           </div>
+                                       </div>
+                                       
+                                       <div className="p-8 md:p-10">
+                                           <h2 className="text-5xl font-bold text-black mb-4 tracking-tight">{myShop.name || 'Untitled Shop'}</h2>
+                                           <div className="flex items-center gap-2 text-gray-500 font-medium mb-8 text-lg">
+                                               <MapPin size={22} />
+                                               {myShop.address}, {myShop.city}, {myShop.state}
+                                           </div>
+                                           
+                                           <p className="text-gray-500 text-lg leading-relaxed mb-10 max-w-3xl">
+                                               Welcome back! Your store is currently live and visible to customers. Use your dashboard sidebar to manage your active food inventory, alter business hours, and fulfill new incoming restaurant deliveries.
+                                           </p>
+                                           
+                                           <div className="pt-8 border-t border-gray-100 flex flex-wrap gap-4">
+                                                <button 
+                                                  onClick={() => setActiveTab('Manage Food')}
+                                                  className="bg-black text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-800 transition"
+                                                >
+                                                    Manage Menu
+                                                </button>
+                                                <button 
+                                                  onClick={() => setActiveTab('Edit Shop')}
+                                                  className="bg-gray-100 text-black px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-200 transition"
+                                                >
+                                                    Store Settings
+                                                </button>
+                                           </div>
+                                       </div>
+                                   </div>
                                </div>
-                           </div>
-                           
-                           <div className="p-8 md:p-10">
-                               <h2 className="text-5xl font-bold text-black mb-4 tracking-tight">{myShop.name || 'Untitled Shop'}</h2>
-                               <div className="flex items-center gap-2 text-gray-500 font-medium mb-8 text-lg">
-                                   <MapPin size={22} />
-                                   {myShop.address}, {myShop.city}, {myShop.state}
-                               </div>
-                               
-                               <p className="text-gray-500 text-lg leading-relaxed mb-10 max-w-3xl">
-                                   Welcome back! Your store is currently live and visible to customers. Use your dashboard sidebar to manage your active food inventory, alter business hours, and fulfill new incoming restaurant deliveries.
-                               </p>
-                               
-                               <div className="pt-8 border-t border-gray-100 flex flex-wrap gap-4">
-                                    <button 
-                                      onClick={() => setActiveTab('Manage Food')}
-                                      className="bg-black text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-800 transition"
-                                    >
-                                        Manage Menu
-                                    </button>
-                                    <button 
-                                      onClick={() => setActiveTab('Edit Shop')}
-                                      className="bg-gray-100 text-black px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-200 transition"
-                                    >
-                                        Store Settings
-                                    </button>
-                               </div>
-                           </div>
-                       </div>
-                   </div>
-                );
-        }
+                            );
+                    }
+                })()}
+            </Suspense>
+        );
     };
 
     return (

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Package, Clock, CheckCircle, Truck, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 
 const getStatusDetails = (status) => {
     switch(status) {
