@@ -53,6 +53,7 @@ const Checkout = () => {
                     const res = await fetch(`${serverUrl}/api/payment/create-payment-intent`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
                         body: JSON.stringify({ amount: finalTotal }),
                     });
                     const data = await res.json();

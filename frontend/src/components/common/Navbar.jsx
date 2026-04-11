@@ -48,7 +48,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
     // Ping backend to clear cookie safely
-    fetch(`${serverUrl}/api/auth/signout`).catch(err => console.log(err));
+    fetch(`${serverUrl}/api/auth/signout`, { credentials: 'include' }).catch(err => console.log(err));
 
     dispatch(logoutUser());
     navigate('/');

@@ -27,8 +27,8 @@ const UserDashboard = () => {
             try {
                 // Fetch both food and shops
                 const [foodRes, shopRes] = await Promise.all([
-                    fetch(`${serverUrl}/api/item/get-all-food-items`),
-                    fetch(`${serverUrl}/api/shop/get-all`)
+                    fetch(`${serverUrl}/api/item/get-all-food-items`, { credentials: 'include' }),
+                    fetch(`${serverUrl}/api/shop/get-all`, { credentials: 'include' })
                 ]);
                 
                 const foodData = await foodRes.json();

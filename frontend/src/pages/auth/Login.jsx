@@ -21,6 +21,7 @@ const Login = () => {
       const res = await fetch(`${serverUrl}/api/auth/signin`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ email, password })
       });
       
