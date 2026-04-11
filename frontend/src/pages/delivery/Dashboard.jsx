@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Truck, MapPin, CheckCircle, Package, RefreshCw, LayoutDashboard, History as HistoryIcon, Navigation2 } from 'lucide-react';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 import AssignedOrders from './AssignedOrders';
 import History from './History';
 import DeliveryCard from '../../components/delivery/DeliveryCard';

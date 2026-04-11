@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { LayoutDashboard, Store, Edit, PlusSquare, UtensilsCrossed, FileText, MapPin, Loader2 } from 'lucide-react';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 
 // Individual components
 import Addshop from '../../components/owner/Addshop';

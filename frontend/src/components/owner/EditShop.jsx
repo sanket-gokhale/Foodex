@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 import { UploadCloud, Loader2 } from 'lucide-react';
 
 const EditShop = () => {

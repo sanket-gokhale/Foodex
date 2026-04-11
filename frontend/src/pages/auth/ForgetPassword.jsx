@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 
 const ForgetPassword = () => {
   const [step, setStep] = useState(1);

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setUser } from '../../store/userSlice';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 
 const Signup = () => {
   const [fullName, setFullName] = useState('');

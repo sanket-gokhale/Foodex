@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle, Truck, Loader2 } from 'lucide-react';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 import { toast } from 'react-toastify';
 
 const StatusButton = ({ orderId, currentStatus, onStatusUpdate }) => {
@@ -24,7 +24,7 @@ const StatusButton = ({ orderId, currentStatus, onStatusUpdate }) => {
       if (res.ok) {
         const updatedOrder = await res.json();
         onStatusUpdate(updatedOrder);
-        toast.success(`Order successfully ${newStatus === 'dispatched' ? 'picked up' : 'delivered'}!`);
+        toast.success(`Order successfully ${currentStatus === 'ready' ? 'picked up' : 'delivered'}!`);
       } else {
         const errorData = await res.json();
         toast.error(errorData.message || "Failed to update status");

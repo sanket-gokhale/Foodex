@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Package, Clock, CheckCircle, Truck, ChefHat, RefreshCw, User, Phone, X, PlusSquare } from 'lucide-react';
-import { serverUrl } from '../../App';
+import { serverUrl } from '../../utils/config';
 import { toast } from 'react-toastify';
 
 const getStatusDetails = (status) => {
