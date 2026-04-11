@@ -1,15 +1,18 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import DeliveryDashboard from '../pages/delivery/Dashboard';
-import AssignedOrders from '../pages/delivery/AssignedOrders';
+
+const DeliveryDashboard = lazy(() => import('../pages/delivery/Dashboard'));
+const AssignedOrders = lazy(() => import('../pages/delivery/AssignedOrders'));
 
 const DeliveryRoutes = () => {
   return (
-    <Routes>
-      <Route path="/" element={<DeliveryDashboard />} />
-      <Route path="/dashboard" element={<DeliveryDashboard />} />
-      <Route path="/assigned-orders" element={<AssignedOrders />} />
-    </Routes>
+    <Suspense fallback={<div className="flex items-center justify-center min-h-[50vh]"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black"></div></div>}>
+      <Routes>
+        <Route path="/" element={<DeliveryDashboard />} />
+        <Route path="/dashboard" element={<DeliveryDashboard />} />
+        <Route path="/assigned-orders" element={<AssignedOrders />} />
+      </Routes>
+    </Suspense>
   );
 };
 

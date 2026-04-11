@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-import UserRoutes from './UserRoutes';
-import OwnerRoutes from './OwnerRoutes';
-import DeliveryRoutes from './DeliveryRoutes';
+const UserRoutes = lazy(() => import('./UserRoutes'));
+const OwnerRoutes = lazy(() => import('./OwnerRoutes'));
+const DeliveryRoutes = lazy(() => import('./DeliveryRoutes'));
+
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
 
@@ -29,9 +30,11 @@ const AppRoutes = () => {
             <Navbar />
             <main className="flex-1 w-full flex flex-col overflow-y-auto">
                 <div className="flex-1">
-                    {userdata.role === "user" && <UserRoutes />}
-                    {userdata.role === "owner" && <OwnerRoutes />}
-                    {userdata.role === "deliveryboy" && <DeliveryRoutes />}
+                    <Suspense fallback={<div className="flex items-center justify-center min-h-[50vh]"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black"></div></div>}>
+                        {userdata.role === "user" && <UserRoutes />}
+                        {userdata.role === "owner" && <OwnerRoutes />}
+                        {userdata.role === "deliveryboy" && <DeliveryRoutes />}
+                    </Suspense>
                 </div>
                 <Footer />
             </main>
