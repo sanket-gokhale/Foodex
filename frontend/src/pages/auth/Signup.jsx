@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setUser } from '../../store/userSlice';
+import { serverUrl } from '../../App';
 
 const Signup = () => {
   const [fullName, setFullName] = useState('');
@@ -20,7 +21,7 @@ const Signup = () => {
     setError('');
     
     try {
-      const res = await fetch('http://localhost:8000/api/auth/signup', {
+      const res = await fetch(`${serverUrl}/api/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fullName, email, mobile, password, role })

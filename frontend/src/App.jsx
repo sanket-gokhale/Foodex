@@ -11,7 +11,7 @@ import ForgetPassword from "./pages/auth/ForgetPassword";
 // Main Dashboard (Handles Dynamic Route Groups based on role)
 import AppRoutes from "./routes/AppRoutes";
 
-export const serverUrl="http://localhost:8000";
+export const serverUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 const App = () => {
   return (
