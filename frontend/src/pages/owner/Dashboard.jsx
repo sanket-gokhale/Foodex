@@ -81,8 +81,8 @@ const Dashboard = ({ initialTab = 'Overview' }) => {
             <Suspense fallback={<ComponentsLoading />}>
                 {(() => {
                     switch(activeTab) {
-                        case 'Add Shop': return <div onClick={() => setTimeout(() => setActiveTab('Overview'), 1500)}><AddShop /></div>;
-                        case 'Edit Shop': return <div onClick={() => setTimeout(() => setActiveTab('Overview'), 1500)}><EditShop /></div>;
+                        case 'Add Shop': return <AddShop />;
+                        case 'Edit Shop': return <EditShop />;
                         case 'Add Food': return <AddFood />;
                         case 'Manage Food': return <ManageFood />;
                         case 'Orders': return <Orders />;
