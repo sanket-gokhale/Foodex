@@ -1,5 +1,6 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { LayoutDashboard, Store, Edit, PlusSquare, UtensilsCrossed, FileText, MapPin, Loader2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { serverUrl } from '../../utils/config';
 
 // Individual components (Lazy loaded)
@@ -15,10 +16,16 @@ const ComponentsLoading = () => (
     </div>
 );
 
-const Dashboard = () => {
-    const [activeTab, setActiveTab] = useState('Overview');
+const Dashboard = ({ initialTab = 'Overview' }) => {
+    const navigate = useNavigate();
+    const [activeTab, setActiveTab] = useState(initialTab);
     const [myShop, setMyShop] = useState(null);
     const [loadingShop, setLoadingShop] = useState(true);
+
+    // Sync activeTab when initialTab prop changes (due to navigation)
+    useEffect(() => {
+        setActiveTab(initialTab);
+    }, [initialTab]);
 
     const fetchMyShop = async () => {
         setLoadingShop(true);
@@ -49,16 +56,25 @@ const Dashboard = () => {
     // If myShop EXISTS, remove "Add Shop". If NO shop exists, remove everything except "Add Shop".
     const tabs = myShop 
       ? [
-         { name: 'Overview', icon: <LayoutDashboard size={20} /> },
-         { name: 'Edit Shop', icon: <Edit size={20} /> },
-         { name: 'Add Food', icon: <PlusSquare size={20} /> },
-         { name: 'Manage Food', icon: <UtensilsCrossed size={20} /> },
-         { name: 'Orders', icon: <FileText size={20} /> },
+         { name: 'Overview', path: '/home', icon: <LayoutDashboard size={20} /> },
+         { name: 'Edit Shop', path: '/home/edit-shop', icon: <Edit size={20} /> },
+         { name: 'Add Food', path: '/home/add-food', icon: <PlusSquare size={20} /> },
+         { name: 'Manage Food', path: '/home/manage-food', icon: <UtensilsCrossed size={20} /> },
+         { name: 'Orders', path: '/home/orders', icon: <FileText size={20} /> },
         ]
       : [
-         { name: 'Overview', icon: <LayoutDashboard size={20} /> },
-         { name: 'Add Shop', icon: <Store size={20} /> },
-        ];
+        { name: 'Overview', path: '/home', icon: <LayoutDashboard size={20} /> },
+        { name: 'Add Shop', path: '/home/add-shop', icon: <Store size={20} /> },
+       ];
+
+    const handleTabClick = (tab) => {
+        const link = tabs.find(t => t.name === tab);
+        if (link && link.path) {
+            navigate(link.path);
+        } else {
+            setActiveTab(tab);
+        }
+    };
 
     const renderContent = () => {
         return (
@@ -86,7 +102,7 @@ const Dashboard = () => {
                                        <h3 className="text-3xl font-bold text-black mb-3">No Shop Configured</h3>
                                        <p className="text-gray-500 max-w-sm mb-8 text-lg">You must set up your restaurant's storefront before you can upload your menu or accept orders.</p>
                                        <button 
-                                         onClick={() => setActiveTab('Add Shop')}
+                                         onClick={() => navigate('/home/add-shop')}
                                          className="bg-black text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-gray-800 transition shadow-md"
                                        >
                                          Create Your Shop
@@ -125,13 +141,13 @@ const Dashboard = () => {
                                            
                                            <div className="pt-8 border-t border-gray-100 flex flex-wrap gap-4">
                                                 <button 
-                                                  onClick={() => setActiveTab('Manage Food')}
+                                                  onClick={() => navigate('/home/manage-food')}
                                                   className="bg-black text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-800 transition"
                                                 >
                                                     Manage Menu
                                                 </button>
                                                 <button 
-                                                  onClick={() => setActiveTab('Edit Shop')}
+                                                  onClick={() => navigate('/home/edit-shop')}
                                                   className="bg-gray-100 text-black px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-200 transition"
                                                 >
                                                     Store Settings
@@ -153,15 +169,15 @@ const Dashboard = () => {
             <div className="hidden lg:flex w-64 bg-white border-r border-gray-200 min-h-full flex-col py-6 px-4 font-sans shrink-0 shadow-sm z-10">
                <nav className="flex-1 space-y-2">
                  {tabs.map((tab) => (
-                   <button 
-                     key={tab.name} 
-                     onClick={() => setActiveTab(tab.name)}
-                     className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl font-medium transition-all ${
-                         activeTab === tab.name 
-                           ? 'bg-black text-white shadow-md scale-[1.02]' 
-                           : 'text-gray-500 hover:bg-gray-50 hover:text-black'
-                     }`}
-                   >
+                    <button 
+                      key={tab.name} 
+                      onClick={() => handleTabClick(tab.name)}
+                      className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl font-medium transition-all ${
+                          activeTab === tab.name 
+                            ? 'bg-black text-white shadow-sm' 
+                            : 'text-gray-500 hover:bg-gray-50 hover:text-black'
+                      }`}
+                    >
                      {tab.icon}
                      <span className="text-base">{tab.name}</span>
                    </button>
