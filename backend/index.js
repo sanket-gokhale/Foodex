@@ -26,6 +26,15 @@ app.use("/api/item", itemRouter)
 app.use("/api/order", orderRouter)
 app.use("/api/payment", paymentRouter)
 
+// Root API Health Check
+app.get("/", (req, res) => {
+    res.status(200).json({
+        message: "FooDeX Backend API is running",
+        status: "Healthy",
+        timestamp: new Date().toISOString()
+    });
+});
+
 
 app.listen(port, () => {
     connectDb()
